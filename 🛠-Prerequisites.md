@@ -83,28 +83,3 @@ Git is the version control system we use to manage our codebase. You must be com
 We understand LLMs like ChatGPT and Gemini are great, and to the extent allowed by school policy, we don't mind you using them. You can ask questions or even generate code with them for your project/assignments, if the university-wide policy allows you to. We do require that you __own__ the code. That is, you have carefully read and fully understand what the code you use is doing. We will even quiz you on your own code, if you can't answer basic questions about your code, that will significantly impact your grade, we will consider giving you a zero or ask you to drop the course. In short, so long as LLM's involvement in your project is invisible to the TAs, in that we can't distinguish whether you or LLM wrote the code because you understand the code well enough that we believe you could totally reproduce it if needed, then it's fine.
 
 ---
-
-## ⚠️ Lab Safety
-
-Our race cars are powered by **lithium polymer (LiPo)** batteries. These are high-energy-density power sources that require extreme care. **Failure to follow safety guidelines can result in fire, explosion, or serious injury.**
-
-### **LiPo Batteries: Know the Risks**
-
-A LiPo battery is made up of multiple cells in series (S) and parallel (P) configurations. For example, a **3S1P** battery has three cells in series and one in parallel. Each cell has a nominal voltage of 3.7V, a maximum charge voltage of 4.2V, and a minimum safe voltage of **3.5V**.
-
-* **Overdischarging a LiPo battery below 3.5V per cell will destroy the battery and can make it dangerous to recharge.** Use the **LiPo Beeper** at all times to monitor your battery's voltage.
-* **A beeper plugs into the balance port of the battery.** It will sound an alarm when any cell drops below the safe voltage threshold. Immediately stop running the car when the alarm sounds.
-* **Unattended charging is extremely dangerous.** A faulty or overcharged LiPo can catch fire or explode. **Always stay in the lab while charging.**
-* **Before leaving the lab, you must turn off all chargers and unplug all batteries.**
-* **LiPo batteries are not internally protected.** If the positive and negative terminals short-circuit, the battery will immediately heat up and likely catch fire. **Keep loose wires and metal objects away from the terminals.**
-
----
-
-## 💻 Setting Up Your Environment
-
-### **Cloning the Repository**
-
-Our main codebase is structured with Git submodules. These are external repositories that are embedded inside our main one. To clone everything correctly in one step, use the `--recursive` flag.
-
-```bash
-git clone --recursive [URL_to_main_repo]
