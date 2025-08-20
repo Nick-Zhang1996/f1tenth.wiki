@@ -1,13 +1,13 @@
 # ** 🏁 Getting Started with The F1tenth Platform**
 
 This section describes the basics of interacting with the F1tenth platform.
+Information about car - team assignment, car status, IP address, password etc are available on the car status dashboard on canvas.
 
 ## ⚠️ Lab Safety
 
 Our race cars are powered by **lithium polymer (LiPo)** batteries. These are high-energy-density power sources that require extreme care. **Failure to follow safety guidelines can result in fire, explosion, or serious injury.** 
 
-![Scary picture of lithium battery fire](https://www.dailynautica.com/wp-content/uploads/2023/04/MY-Kanga_incendio-litio-9-1.jpeg)
-<img src="https://www.dailynautica.com/wp-content/uploads/2023/04/MY-Kanga_incendio-litio-9-1.jpeg" alt="Scary picture of lithium battery fire" width="300"/>
+<img src="https://www.dailynautica.com/wp-content/uploads/2023/04/MY-Kanga_incendio-litio-9-1.jpeg" alt="Scary picture of lithium battery fire" width="400"/>
 
 
 ### **LiPo Batteries: Know the Risks**
@@ -47,13 +47,30 @@ You may be prompted for passwords if you haven't set up a public key. Note that 
 
 ### Logging into the car
 
-You can access the vehicle's onboard computer in two ways: by logging in directly or by using SSH over the lab's Wi-Fi network.
+You can access the vehicle's onboard computer in two ways: by logging in directly or by using SSH over the lab's Wi-Fi network. You need to be familiar with both
+
 ## Direct Login
-Connect a monitor, keyboard, and mouse to the onboard computer (NVIDIA Jetson) on the car.
-Power on the vehicle.
-You will be presented with a standard Ubuntu login screen. Use the credentials provided in class to log in.SSH (Secure Shell)SSH is the most common way to access the car. It allows you to open a remote terminal from your own laptop. Our lab's Wi-Fi router uses the 192.168.10.x subnet.Make sure your laptop is connected to the lab's Wi-Fi network.Find the IP address printed on the label attached to your assigned vehicle. It will be in the format 192.168.10.XXX.Open a terminal on your laptop (e.g., Terminal on macOS/Linux, or PowerShell/WSL on Windows).Use the following command to connect, replacing [IP_ADDRESS] with your car's specific IP:ssh f1tenth@[IP_ADDRESS]
-For example, if your car's IP is 192.168.10.42, the command would be:ssh f1tenth@192.168.10.42
-You will be prompted for a password. Use the credentials provided in class.2. Vehicle Status and AssignmentTo see which vehicle is assigned to your team and to check its operational status, please refer to the official assignment sheet linked below.[Vehicle Assignment and Status Sheet (Excel)](https://www.google.com/search?q=https://placeholder.com/link-to-your-excel-sheet)3. SensorsYour F1tenth car is equipped with a LIDAR scanner and a camera. You can access data from these sensors through ROS (Robot Operating System) topics.Reading from the LIDARThe LIDAR provides a 2D scan of the environment. The data is published to a ROS topic as a sensor_msgs/PointCloud2 message.Sample Python Code (ROS Subscriber):Here is a basic Python script using rospy to subscribe to the LIDAR data.#!/usr/bin/env python
+
+* Connect a monitor, keyboard, and mouse to the onboard computer (NVIDIA Jetson) onto the car.
+* Power on the vehicle by connecting a fully charged battery, don't forget the beeper set to 3.5V.
+* You will be presented with a standard Ubuntu login screen. 
+* Use the credentials provided in class to log in.
+
+
+## SSH (Secure Shell) Login
+
+SSH is the most common way to access the car. It allows you to open a remote terminal from your own laptop. Our lab's Wi-Fi router uses the 192.168.10.x subnet. The IP addresses for the cars are fixed (see car status dashboard), and also labeled on the car.
+
+* Power on the vehicle by connecting a fully charged battery, don't forget the beeper set to 3.5V.
+* Make sure your laptop is connected to the lab's Wi-Fi network (see car status dashboard). It should have an ip of 192.168.10.x
+* Find the IP address printed on the label attached to your assigned vehicle. It will be in the format 192.168.10.XXX.
+* Open a terminal on your laptop (e.g., Terminal on macOS/Linux, or PowerShell/WSL on Windows). Use the following command to connect, replacing [IP_ADDRESS] with your car's specific IP. `ssh [USERNAME]@[IP_ADDRESS]`
+* You will be prompted for password, again, find this on the car status dashboard. You can generate a pair of SHA key and avoid putting in passwords every time.
+
+### Bringup
+
+### Using the Sensors
+Your F1tenth car is equipped with a LIDAR scanner and a camera. You can access data from these sensors through ROS  topics.Reading from the LIDARThe LIDAR provides a 2D scan of the environment. The data is published to a ROS topic as a sensor_msgs/PointCloud2 message.Sample Python Code (ROS Subscriber):Here is a basic Python script using rospy to subscribe to the LIDAR data.#!/usr/bin/env python
 
 import rospy
 from sensor_msgs.msg import PointCloud2
