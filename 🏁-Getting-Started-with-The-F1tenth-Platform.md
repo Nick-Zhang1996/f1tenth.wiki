@@ -114,38 +114,37 @@ It builds the specified package and all of its dependencies within the workspace
 
 ### **Bring up**
 
+Once the packages are built, we can proceed to bring up the car. 
 Bring up means starting the nodes to support the basic functionality of the F1tenth car. 
+Before we do this, make sure the car's wheels are not touching the ground/desk.
+Put the car on a stand. 
+We don't want the car to suddenly move when it's got all the accessories connected to it. 
+
+
 `ros2 launch f1tenth_stack bringup_launch.py` TODO: does brinup_launch include the joy teleop node? may need to reconfigure
 
 This will bring the motor driver, servo controller, LIDAR, and camera online. You can verify with 
 
 `ros2 topic list`
 
-You should see `/scan`, which is the topic for lidar.
+Among many topics, you should see `/scan`, which is the topic for the lidar. You can view the live data from the lidar with
 
+`ros2 topic echo /scan`
 
-3. Running the SLAM PipelineWith the workspace built, we can now launch the simulation and the SLAM process.Step 1: Launch the SimulatorFirst, launch the F1TENTH gym environment, which provides a realistic simulation of the car and its sensors.ros2 launch f1tenth_gym_ros gym_bridge_launch.py
-Step 2: Launch Teleoperation (Controller)In a new terminal, launch the teleoperation node to control the car with a joystick. Remember to source your workspace's setup file first!source install/setup.bash
-# Use the launch file corresponding to your controller
-ros2 launch dcsl_f1tenth xbox_launch.py
-# or
-ros2 launch dcsl_f1tenth logitech_launch.py
-You can verify your controller is working by echoing the /drive topic. You should see ackermann_msgs/msg/AckermannDriveStamped messages when you move the joystick.ros2 topic echo /drive
-Step 3: Launch the SLAM NodeIn another new terminal, launch the synchronous SLAM toolbox node. This node will process laser scan data to build a map and estimate the car's position simultaneously.source install/setup.bash
-ros2 launch dcsl_f1tenth exp_slam_online_sync_launch.py
-Step 4: Record Data (Optional)It's good practice to record all the ROS 2 topics into a "bag" file while you drive the car around. This allows you to replay the data later without having to run the simulation again. The -a flag records all topics, and -o specifies the output bag name.ros2 bag record -a -o your_bag_name
-Drive the car around the environment, trying to cover all areas to build a complete map.Step 5: Save the MapOnce you are satisfied with the map you've created, you can save it using a service call to the SLAM toolbox node. Replace my_map_name with your desired name.ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap "name: {data: 'my_map_name'}"
-This will save a my_map_name.yaml and my_map_name.pgm file in your current directory.4. Running the Localization PipelineAfter creating and saving a map, you can use it for localization. In this pipeline, the car uses the map to determine its position (AMCL - Adaptive Monte Carlo Localization) without simultaneously creating a new map.Step 1: Launch the Localization NodeIn a new terminal, launch the localization pipeline. Make sure to provide the path to your saved map file.source install/setup.bash
-ros2 launch dcsl_f1tenth exp_localization_launch.py map:=/path/to/your/my_map_name.yaml
-Step 2: Monitor the PoseYou can now echo the /amcl_pose topic to see the robot's estimated pose within the map.ros2 topic echo /amcl_pose
-5. Useful Debugging ToolsView TF FramesTo visualize the relationship between different coordinate frames (like map, odom, and base_link), you can use view_frames. This is extremely helpful for debugging localization issues.ros2 run tf2_tools view_frames
-This will generate a frames.pdf file showing the TF tree.
+You should see a continuous stream of float numbers, press Ctrl-C to stop.
 
+Next, we will control the car with a joystick. 
+Connect an Logitech joystick to the car's USB port. Note that the xbox joysticks won't work on the car.
+Run the node for teleop, this will launch three nodes. One to read from the joystick and publish a `/joy` topic, the other to listen to `/joy` and publish to `/drive`.
 
+`ros2 launch dcsl_f1tenth logitech_teleop_launch.py`
 
+You should now be able to drive the vehicle around, on the stand. You need to a button (deadman switch), while that button is pressed, you can drive the car around. TODO: which button is it again? I forgot.
 
 ### Using the Sensors
-Your F1tenth car is equipped with a LIDAR scanner and a camera. You can access data from these sensors through ROS  topics.Reading from the LIDARThe LIDAR provides a 2D scan of the environment. The data is published to a ROS topic as a sensor_msgs/PointCloud2 message.Sample Python Code (ROS Subscriber):Here is a basic Python script using rospy to subscribe to the LIDAR data.#!/usr/bin/env python
+Your F1tenth car is equipped with a LIDAR scanner and a camera. You can access data from these sensors through ROS  topics.
+## Reading from the LIDAR
+The LIDAR provides a 2D scan of the environment. The data is published to a ROS topic as a sensor_msgs/PointCloud2 message.Sample Python Code (ROS Subscriber):Here is a basic Python script using rospy to subscribe to the LIDAR data.#!/usr/bin/env python
 
 import rospy
 from sensor_msgs.msg import PointCloud2
