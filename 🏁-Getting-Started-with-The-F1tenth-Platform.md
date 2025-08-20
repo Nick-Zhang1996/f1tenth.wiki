@@ -232,3 +232,105 @@ if __name__ == '__main__':
 #### Reading from the Camera
 The camera provides a video stream. To save bandwidth, the images are published as `sensor_msgs/CompressedImage` messages. You'll need to decompress them to use them with libraries like OpenCV.
 
+#### Actuating the Motor and the Steering Servo
+
+```python
+#!/usr/bin/env python3
+import rclpy
+from rclpy.node import Node
+from ackermann_msgs.msg import AckermannDriveStamped
+import math
+import time
+
+class DrivePublisher(Node):
+    """
+    A minimal ROS 2 node that publishes drive commands.
+
+    This node publishes AckermannDriveStamped messages to the /drive topic
+    with steering angle and speed values that vary sinusoidally over time,
+    creating a simple weaving motion.
+    """
+    def __init__(self):
+        """
+        Initializes the node, publisher, and a timer to trigger the publishing.
+        """
+        super().__init__('minimal_drive_publisher')
+
+        # Create a publisher for the /drive topic.
+        # The message type is AckermannDriveStamped, and the queue size is 10.
+        self.publisher_ = self.create_publisher(AckermannDriveStamped, '/drive', 10)
+
+        # Set the frequency for the timer (e.g., 50 Hz).
+        timer_period = 1.0 / 50.0
+
+        # Create a timer that calls the timer_callback method periodically.
+        self.timer = self.create_timer(timer_period, self.timer_callback)
+
+        # Store the start time to calculate elapsed time for the sine wave.
+        self.start_time = self.get_clock().now().nanoseconds / 1e9
+
+        self.get_logger().info('Minimal drive publisher node has been started.')
+        self.get_logger().info('Publishing commands to /drive...')
+
+    def timer_callback(self):
+        """
+        Callback function for the timer.
+        This function is called at a fixed rate to create and publish a drive command.
+        """
+        # Create a new AckermannDriveStamped message.
+        msg = AckermannDriveStamped()
+
+        # Get the current time elapsed since the node started.
+        elapsed_time = (self.get_clock().now().nanoseconds / 1e9) - self.start_time
+
+        # --- Calculate varying steering angle and speed ---
+        # Use a sine function to make the steering angle oscillate smoothly.
+        # Amplitude: 0.4 radians (approx. 23 degrees)
+        # Frequency: 0.5 Hz (a full left-to-right cycle every 2 seconds)
+        steering_angle = 0.4 * math.sin(elapsed_time * math.pi)
+
+        # Use a cosine function to vary the speed.
+        # This makes the vehicle go faster when the wheels are straight.
+        # Speed ranges from a base of 1.0 m/s up to 1.5 m/s.
+        speed = 1.0 + 0.5 * abs(math.cos(elapsed_time * math.pi))
+
+        # Populate the message header with the current time.
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = 'base_link'  # Or the appropriate frame for your robot
+
+        # Populate the drive command with the calculated values.
+        msg.drive.steering_angle = steering_angle
+        msg.drive.speed = speed
+
+        # Publish the message.
+        self.publisher_.publish(msg)
+
+        # Log the published command for debugging purposes.
+        self.get_logger().info(f'Publishing: Speed={speed:.2f} m/s, Steering Angle={math.degrees(steering_angle):.2f} deg', throttle_duration_sec=1)
+
+def main(args=None):
+    """
+    Main function to initialize and run the ROS 2 node.
+    """
+    # Initialize the rclpy library.
+    rclpy.init(args=args)
+
+    # Create an instance of the DrivePublisher node.
+    minimal_drive_publisher = DrivePublisher()
+
+    try:
+        # Spin the node so its callbacks are called.
+        rclpy.spin(minimal_drive_publisher)
+    except KeyboardInterrupt:
+        # Handle Ctrl+C to gracefully shut down.
+        pass
+    finally:
+        # Destroy the node explicitly.
+        minimal_drive_publisher.destroy_node()
+        # Shutdown the rclpy library.
+        rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
