@@ -1,6 +1,6 @@
-# 🏁 Getting Started with F1Tenth: A Practical Guide
+# 🏁 Getting Started
 
-Welcome to the autonomous driving course! This wiki page is designed to help you get up and running with the F1Tenth platform. It provides an overview of the essential tools and concepts you'll need, along with a guide to setting up your environment.
+Welcome to the autonomous driving course! This page provides an overview of the essential tools and concepts you'll need to master before starting the actual work.
 
 ---
 
