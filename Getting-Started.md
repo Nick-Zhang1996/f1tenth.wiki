@@ -1,6 +1,6 @@
 # 🏁 Getting Started
 
-Welcome to the autonomous driving course! This page provides an overview of the essential tools and concepts you'll need to master before starting the actual work.
+Welcome to the autonomous driving course! This page provides an overview of the essential tools and concepts you'll need to master before starting the actual work. Simply reading this page is not enough, we strongly recommend you to read the cited further readings to get a deeper understanding. 
 
 ---
 
@@ -18,6 +18,8 @@ F1Tenth cars run on a Linux-based operating system. You should be comfortable na
 * `rm` (remove): Delete files or folders.
 * `nano` or `vim`: Use these for quick text editing directly in the terminal.
 
+[Linux Basics Resource](https://wiki.lib.sun.ac.za/images/c/ca/TLCL-13.07.pdf)
+[Advanced Linux Resource](https://mog.dog/files/SP2019/2017%20Nemeth%20Evi%20etal%20-%20UNIX%20and%20Linux%20System%20Administration%20Handbook%5B5thED%5D_Rell.pdf)
 ### **Basic Networking**
 
 Robotics involves multiple devices communicating with each other. A basic understanding of networking protocols is essential.
