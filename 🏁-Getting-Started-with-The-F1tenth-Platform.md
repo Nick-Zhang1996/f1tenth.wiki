@@ -7,7 +7,7 @@ This section describes the basics of interacting with the F1tenth platform.
 Our race cars are powered by **lithium polymer (LiPo)** batteries. These are high-energy-density power sources that require extreme care. **Failure to follow safety guidelines can result in fire, explosion, or serious injury.** 
 
 ![Scary picture of lithium battery fire](https://www.dailynautica.com/wp-content/uploads/2023/04/MY-Kanga_incendio-litio-9-1.jpeg)
-<img src="[your-image-url.jpg](https://www.dailynautica.com/wp-content/uploads/2023/04/MY-Kanga_incendio-litio-9-1.jpeg)" alt="Scary picture of lithium battery fire" width="300" />
+<img src="https://www.dailynautica.com/wp-content/uploads/2023/04/MY-Kanga_incendio-litio-9-1.jpeg" alt="Scary picture of lithium battery fire" width="300"/>
 
 
 ### **LiPo Batteries: Know the Risks**
