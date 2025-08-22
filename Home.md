@@ -2,7 +2,7 @@
 
 This wiki provides detailed instructions of the semi-guided **Autonomous Racing and Self-Driving** course offered through Georgia Tech's Vertically Integrated Project (VIP) Program for the Fall 2025 semester.
 
-You can use the sidebar to the right for a list of topics covered. 
+You can use the sidebar to the right for a list of topics covered.  Start with the [Prerequisites](🛠-Prerequisites)
 
 
 # Syllabus
