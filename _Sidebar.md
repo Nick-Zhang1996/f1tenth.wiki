@@ -3,7 +3,7 @@
 - [Getting Started](Getting-Started)
   - [Setting up the Environment](Setting-Up-The-Environment)
   - [Interacting with Simulator](Page-Not-Found)
-  - [Interacting with Car](Page-Not-Found)
+  - [Interacting with Car](Interacting-with-The-Car)
 - [Mapping](Page-Not-Found)
 - [Localization](Page-Not-Found)
 - [Path Optimization](Page-Not-Found)
