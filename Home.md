@@ -7,7 +7,6 @@ You can use the sidebar to the right for a list of topics covered.
 
 # Syllabus
 
----
 
 ## Course Information
 
