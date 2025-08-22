@@ -177,6 +177,8 @@ if __name__ == '__main__':
 #### Reading from the Camera
 The camera provides a video stream. To save bandwidth, the images are published as `sensor_msgs/CompressedImage` messages. You'll need to decompress them to use them with libraries like OpenCV.
 
+TODO: add code
+
 #### Actuating the Motor and the Steering Servo
 
 ```python
