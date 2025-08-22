@@ -1,7 +1,7 @@
 - [Home](Home)
 - [Prerequisites](🛠-Prerequisites)
 - [Getting Started](Getting-Started)
-  - [Setting up the Environment](Page-Not-Found)
+  - [Setting up the Environment](Setting-Up-The-Environment)
   - [Interacting with Simulator](Page-Not-Found)
   - [Interacting with Car](Page-Not-Found)
 - [Mapping](Page-Not-Found)
