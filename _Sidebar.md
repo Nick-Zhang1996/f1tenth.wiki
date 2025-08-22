@@ -2,7 +2,7 @@
 - [Prerequisites](🛠-Prerequisites)
 - [Getting Started](Getting-Started)
   - [Setting up the Environment](Setting-Up-The-Environment)
-  - [Interacting with Simulator](Page-Not-Found)
+  - [Interacting with Simulator](Interacting-with-The-Simulator)
   - [Interacting with Car](Interacting-with-The-Car)
 - [Mapping](Page-Not-Found)
 - [Localization](Page-Not-Found)
