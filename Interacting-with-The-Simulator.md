@@ -1,0 +1,86 @@
+
+
+# Getting Started with the Simulator
+
+This tutorial walks you through setting up and running the F1TENTH simulator. 
+The simulator can be used to test your mapping, localization, and planning. 
+It is a crucial step in robot development and saves the trouble of working with a physical robot every time.
+
+While the simulator can run on the Jetson, we recommend running it on your laptop for a smoother experience.
+
+### **1\. Simulation Overview**
+
+The simulation environment is provided by the [f1tenth\_gym\_ros](https://www.google.com/search?q=%5Bhttps://github.com/Nick-Zhang1996/f1tenth_gym_ros%5D\(https://github.com/Nick-Zhang1996/f1tenth_gym_ros\)) package. For this lab, we've made a few key modifications to the original repository to better support SLAM testing:
+
+* **Simulated Noisy Odometry**: We've added a topic that publishes odometry data with simulated noise. This is crucial for realistically evaluating SLAM performance, as real-world odometry is never perfect.  
+* **Modified TF Tree**: The transform (tf) tree structure has been altered to properly accommodate slam\_toolbox, which requires distinct map and odom frames.
+
+### **2\. Configuration (sim.yaml)**
+
+The primary configuration file for the simulator is located at config/sim.yaml. This file allows you to customize various parameters, including:
+
+* **Topic Names**: Define the names for topics used by the simulator.  
+* **Multi-Vehicle Support**: The simulator can support two vehicles, though this feature has not been tested.  
+* **Noise Levels**: You can set the noise level for the simulated noisy odometry.
+
+**Key Names and Frames:**
+
+* noisy\_odom: This is both the topic name for the noisy odometry messages and the name of the tf frame for that odometry.  
+* sim\_map: This frame represents the ground truth map, essentially the static "world" of the simulation.  
+* ego\_racecar/: This is the namespace for our vehicle. You will see it prepended to related topics and tf frames.
+
+### **3\. Understanding the TF Tree**
+
+A critical aspect of this simulation setup is the tf tree, which defines the relationships between different coordinate frames.
+
+#### **The Original Problem**
+
+The original simulator used a simple tf tree:  
+map \-\> base\_link  
+In this setup, the map frame (which we've renamed to sim\_map) also served as the odom frame, and the odometry was perfect (no noise). This configuration makes it impossible to test SLAM algorithms like slam\_toolbox because:
+
+1. slam\_toolbox requires that the odom and map frames are different.  
+2. slam\_toolbox needs to publish its own map frame, which would conflict with the simulator's existing map.
+
+#### **The New Solution**
+
+To resolve this, we need two "maps" (one ground truth from the sim, one built by SLAM) and a separate odometry frame. Our solution is the following tf tree structure:
+
+slam\_map \-\> noisy\_odom \-\> base\_link \-\> sim\_map
+
+This structure might seem counterintuitive because the ground-truth sim\_map is a child of the robot's base\_link. However, remember that a tf tree is just a data structure. Here’s how it works in practice:
+
+* **sim\_map \-\> base\_link**: This transform represents the **true pose** of the robot within the simulation's world. sim\_map is stationary.  
+* **noisy\_odom \-\> base\_link**: This transform simulates **noisy odometry**. At each step, a small amount of noise is introduced, and this error accumulates over time, just as it would on a real robot.  
+* **slam\_map \-\> noisy\_odom**: This transform is published by the SLAM algorithm (slam\_toolbox) to correct for the drift accumulated in the noisy\_odom \-\> base\_link transform.
+
+### **4\. Running the Simulator**
+
+Follow these steps to build, launch, and control the simulated vehicle.
+
+First build it with 
+
+`colcon build --packages-up-to f1tenth_gym_ros`
+
+**1\. Launch the Simulator Bridge**
+
+This command starts the core simulation environment.
+
+ros2 launch f1tenth\_gym\_ros gym\_bridge\_launch.py
+
+**2\. Launch the Teleop Controller**
+
+This command allows you to drive the car using an Xbox joystick.
+
+ros2 launch dcsl\_f1tenth sim\_launch.py  
+
+
+
+
+Then launch the simulator
+
+`ros2 launch f1tenth_gym_ros gym_bridge_launch.py`
+
+If you plug a controller into your laptop, you can drive the car around with 
+
+`ros2 launch dcsl_f1tenth [xbox_launch.py/logitech_launch.py]`
