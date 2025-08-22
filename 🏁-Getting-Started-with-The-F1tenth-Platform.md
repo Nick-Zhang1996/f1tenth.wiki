@@ -1,4 +1,4 @@
-# ** 🏁 Getting Started with The F1tenth Platform**
+# 🏁 Getting Started with The F1tenth Platform
 
 This section describes the basics of interacting with the F1tenth platform.
 Information about car - team assignment, car status, IP address, password etc are available on the car status dashboard on canvas.
@@ -22,7 +22,9 @@ A LiPo battery is made up of multiple cells in series (S) and parallel (P) confi
 * **LiPo batteries are not internally protected.** If the positive and negative terminals short-circuit, the battery will immediately heat up and likely catch fire. **Keep loose wires and metal objects away from the terminals.**
 * **Bulging Battery** If a battery is bulging, it means it's damaged, and has pressurized hydrogen inside the cell. Notify a TA and stop using the battery immediately.
 
-TODO: add a video on battery safety, beeper, and charger.
+Please watch the following video on how to use the battery charger in our lab.
+
+[link](https://youtu.be/L4U02YelagA)
 
 ### Keep the lab clean and organized
 No food is allowed in labs. There's a desk outside MK425 if you need a place for lunch. Atlanta is humid and warm, we don't want cockroaches in the lab. They will learn robotics, create a cockroach robot army, and dominate the world. Do you want cockroach overlords? 
