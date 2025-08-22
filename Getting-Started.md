@@ -19,7 +19,7 @@ Some of the submodules are hosted on the public github.com, some are hosted on G
 Make sure you have studied all topics listed in the Prerequisites, otherwise some steps may not make sense.
 
 First create a folder `team1_ws`, (if you are team 1), this will be your workspace.
-From within the folder, run:
+From __within__ the folder,`cd team1_ws` run:
 
 ```bash
 git clone --recurse-submodules https://github.com/Nick-Zhang1996/f1tenth
@@ -58,17 +58,13 @@ Now that the repo is cloned and the dependencies are installed, we can build the
 
 Navigate to your ROS 2 workspace root.
 
-`cd f1tenth` or whatever your workspace is called
+`cd team1_ws` or whatever your workspace is called
 
 We will use colcon to build the packages. 
 
-`colcon build`
+`colcon build --packages-up-to dcsl_f1tenth f1tenth_gym_ros`
 
-This will build all packages in the workspace. 
-All packages should build successfully. 
-(Note that this applies only to building on the Jetson. If you are building on your personal laptop, the vesc_driver package will likely fail, instead, you should only build dcsl_f1tenth and f1tenth_gym_ros. Follow instructions in the simulator page, or see instructions below on how to build specific packages.)
-
-If you only want to build a specific package, use the `--packages-up-to` flag. 
+The `--packages-up-to` flag is for when you only want to build specific packages.
 It builds the specified package and all of its dependencies within the workspace in the correct order.
 
-`colcon build --packages-up-to dcsl_f1tenth`
+If all packages built successfully, we can move on to the simulator or the car. 
