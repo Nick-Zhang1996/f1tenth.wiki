@@ -54,65 +54,6 @@ SSH is the most common way to access the car. It allows you to open a remote ter
 * Open a terminal on your laptop (e.g., Terminal on macOS/Linux, or PowerShell/WSL on Windows). Use the following command to connect, replacing [IP_ADDRESS] with your car's specific IP. `ssh [USERNAME]@[IP_ADDRESS]`
 * You will be prompted for password, again, find this on the car status dashboard. You can generate a pair of SHA key and avoid putting in passwords every time.
 
-## 💻 Setting Up Your Environment
-
-### **Cloning the Repository**
-
-Our main codebase is structured with Git submodules. These are external repositories that are embedded inside our main one. To clone everything correctly in one step, use the `--recursive-submodule` flag, because the submodules have nested submodules as well.
-
-Some of the submodules are hosted on the public github.com, some are hosted on Georgia Tech's internal github (github.gatech.edu). Make sure you have access to the repos hosted on Georgia Tech's github. If you have never logged into gatech's github, log in once to initialize your account, then let the TAs know your login name (e.g. gburdell981), the TAs will manually add you. Most of the modules we include are slightly altered from their official repository, so make sure you got the right one. If you use the command below, you shouldn't have a problem.
-
-```bash
-git clone --recurse-submodules https://github.com/Nick-Zhang1996/f1tenth
-```
-
-You may be prompted for passwords if you haven't set up a public key. Note that cloning via ssh/private key doesn't work on github.gatech.edu unless you are on campus network. You can use gatech's VPN or use the https url.
-
-The project hierarchy looks like this:
-
-* f1tenth -> Parent, master, umbrella repository. This contains nothing but the specific commit of the submodules. 
-* f1tenth_gym_ros: Simulator. We added features to simulate dynamics noise to test localization algorithms.
-* f1tenth_system: vesc, teleop, etc f1tenth platform specific stuff, may not build on your personal laptop, that’s fine, it only needs to work on the car.
-* dcsl_f1tenth: our planner, controller, etc. This is on github.gatech.edu. Please do not share this publicly.
-* autoware_auto_msgs: A package for some driving-related message types. We only use the Trajectory message. We altered the maximum length of TrajectoryPoint.
-
-### **Installing Necessary Packages**
-Most if not all of the packages needed are likely already installed on the vehicle. If not, here's an incomplete list of commonly missing packages. If you run into a dependency that we missed, please let the TAs know. Better yet, find out how to install it and suggest an edit to this wiki. 
-
-* ros-humble-navigation2: The main ROS 2 navigation stack.ros-humble-nav2-bringup: Contains launch files to bring up the navigation stack.
-* ros-humble-ackermann-msgs: Defines the message type used for controlling Ackermann steering vehicles like the F1TENTH.
-* ros-humble-xacro: A tool for creating and managing complex robot description files.
-
-To install these with aptitude, 
-
-`sudo apt install ros-humble-navigation2 ros-humble-nav2-bringup ros-humble-ackermann-msgs ros-humble-xacro`
-
-Alternatively, you can use `rosdep` to install ros dependencies. 
-
-The following command will automatically install all the dependencies listed in the package.xml files of the packages in your src directory for the humble ROS distro.
-
-`rosdep install -i --from-path src --rosdistro humble -y`
-
-### **Building the packages**
-
-Now that the repo is cloned and the dependencies are installed, we can build the packages. 
-
-Navigate to your ROS 2 workspace root.
-
-`cd f1tenth` or whatever your workspace is called
-
-We will use colcon to build the packages. 
-
-`colcon build`
-
-This will build all packages in the workspace. 
-All packages should build successfully. 
-(Note that this applies only to building on the Jetson. If you are building on your personal laptop, the vesc_driver package will likely fail, instead, you should only build dcsl_f1tenth and f1tenth_gym_ros. Follow instructions in the simulator page, or see instructions below on how to build specific packages.)
-
-If you only want to build a specific package, use the `--packages-up-to` flag. 
-It builds the specified package and all of its dependencies within the workspace in the correct order.
-
-`colcon build --packages-up-to dcsl_f1tenth`
 
 ### **Bring up**
 
