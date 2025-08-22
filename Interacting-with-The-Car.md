@@ -22,7 +22,7 @@ A LiPo battery is made up of multiple cells in series (S) and parallel (P) confi
 * **LiPo batteries are not internally protected.** If the positive and negative terminals short-circuit, the battery will immediately heat up and likely catch fire. **Keep loose wires and metal objects away from the terminals.**
 * **Bulging Battery** If a battery is bulging, it means it's damaged, and has pressurized hydrogen inside the cell. Notify a TA and stop using the battery immediately.
 
-Please watch the following video on how to use the battery charger in our lab.
+Please watch the following video on how to use the battery charger and the beeper in our lab.
 
 [link](https://youtu.be/L4U02YelagA)
 [<img width="913" height="662" alt="Screenshot 2025-08-22 at 9 57 54 AM" src="https://github.com/user-attachments/assets/5ec81940-5e2c-45a5-9204-5c81a3cea434" />](https://youtu.be/L4U02YelagA)
