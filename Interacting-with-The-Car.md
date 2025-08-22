@@ -25,6 +25,8 @@ A LiPo battery is made up of multiple cells in series (S) and parallel (P) confi
 Please watch the following video on how to use the battery charger in our lab.
 
 [link](https://youtu.be/L4U02YelagA)
+[<img width="913" height="662" alt="Screenshot 2025-08-22 at 9 57 54 AM" src="https://github.com/user-attachments/assets/5ec81940-5e2c-45a5-9204-5c81a3cea434" />](https://youtu.be/L4U02YelagA)
+
 
 ### Keep the lab clean and organized
 No food is allowed in labs. There's a desk outside MK425 if you need a place for lunch. Atlanta is humid and warm, we don't want cockroaches in the lab. They will learn robotics, create a cockroach robot army, and dominate the world. Do you want cockroach overlords? 
