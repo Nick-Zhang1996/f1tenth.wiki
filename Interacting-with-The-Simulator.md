@@ -58,29 +58,33 @@ This structure might seem counterintuitive because the ground-truth sim\_map is 
 
 Follow these steps to build, launch, and control the simulated vehicle.
 
-First build it with 
 
-`colcon build --packages-up-to f1tenth_gym_ros`
+**1\. Install/Build the Simulator**
 
-**1\. Launch the Simulator Bridge**
+The simulator has two parts. An OpenAi Gym environment and a bridge node to serve as a ROS adapter. First build the gym
 
-This command starts the core simulation environment.
+  ```bash
+  git clone https://github.com/f1tenth/f1tenth_gym
+  cd f1tenth_gym && pip3 install -e .
+  ```
+
+Then build the Simulator Bridge
+
+colcon build --packages-up-to f1tenth_gym_ros
+
+**2\. Launch the Simulator Bridge**
+
+Before you launch update correct parameter for path to map file. 
+Go to `src/f1tenth_gym_ros/config/sim.yaml`, change the `map_path` parameter to point to the correct location. It should be `'[full workspace path]/src/f1tenth_gym_ros/maps/levine'`, or any other maps under `src/dcsl_f1tenth/dcsl_f1tenth/VipPathOptimization/maps/f1tenth_maps/maps/`
+
 
 ros2 launch f1tenth\_gym\_ros gym\_bridge\_launch.py
 
-**2\. Launch the Teleop Controller**
-
-This command allows you to drive the car using an Xbox joystick.
-
-ros2 launch dcsl\_f1tenth sim\_launch.py  
-
-
-
-
-Then launch the simulator
-
-`ros2 launch f1tenth_gym_ros gym_bridge_launch.py`
+**3\. Launch the Teleop Controller**
 
 If you plug a controller into your laptop, you can drive the car around with 
 
-`ros2 launch dcsl_f1tenth [xbox_launch.py/logitech_launch.py]`
+ros2 launch dcsl_f1tenth [xbox_launch.py/logitech_launch.py]
+
+
+
