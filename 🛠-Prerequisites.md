@@ -4,7 +4,7 @@ Welcome to the autonomous driving course! This page provides an overview of the 
 
 ### **Linux Basics**
 
-We work in Linux, more specifically Ubuntu. You need a laptop that runs Ubuntu (22.04+). The onboard computer for the F1tenth also runs on a Linux-based operating system. You __may__ be able to get ROS working on a Macbook or Windows computer, but the TAs can't help you if there's an OS related perculiarity. We recommend you dual-boot with Ubuntu and be done with it. 
+We work in Linux, more specifically Ubuntu. You need a laptop that runs Ubuntu (22.04). We understand that a newer Ubuntu LTS (24.04) is available, however, since all our onboard computer has 22.04 and uses ROS humble, 22.04 is better compatible.  The onboard computer for the F1tenth also runs on a Linux-based operating system. You __may__ be able to get ROS working on a Macbook or Windows computer, but the TAs can't help you if there's an OS related perculiarity. We recommend you dual-boot with Ubuntu and be done with it. 
 
 You should be comfortable navigating the command line in Linux, `bash` is the recommended and default terminal to use.
 * `cd` (change directory): Move between folders.
