@@ -58,7 +58,7 @@ You'll need to source `install/setup.bash`, and also ros's setup scripts, we ass
 
 
 ```bash
-ros2 launch f1tenth\_gym\_ros gym\_bridge\_launch.py
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 ```
 
 Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing. 
