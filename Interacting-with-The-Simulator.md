@@ -115,7 +115,10 @@ If the fixed frame is the right wheel, well we encourage you to try it out in th
 
 If you plug a controller into your laptop, you can drive the car around with 
 
+```bash
 ros2 launch dcsl_f1tenth [xbox_launch.py/logitech_launch.py]
+```
 
+depending on which joystick you use. We have both in the lab. 
 
 
