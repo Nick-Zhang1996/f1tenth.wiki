@@ -26,6 +26,14 @@ git clone --recurse-submodules https://github.com/Nick-Zhang1996/f1tenth
 
 You may be prompted for your gatech passwords if you haven't set up a public key. Note that cloning via ssh/private key doesn't work on github.gatech.edu unless you are on campus network. You can use gatech's VPN or use the https URL for your remote.
 
+Throughout the semester, the TAs may update the repo, and you'll need to sync to the latest version with 
+
+```bash
+git pull --recurse-submodules
+git submodule update --init --recursive # if you haven't made any changes to the code, and just want the latest upstream
+git submodule update --remote --merge --recursive # if you have local chanegs/commits and just want to merge in the upstream changes
+```
+
 The project hierarchy looks like this:
 
 * f1tenth -> Parent, umbrella repository. This contains nothing but the specific commit of the submodules. 
