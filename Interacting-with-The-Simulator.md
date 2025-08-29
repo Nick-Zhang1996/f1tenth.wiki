@@ -64,7 +64,8 @@ ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing. 
 
 You should see something like the following:
-<img height="300" alt="sim_startup" src="https://github.com/user-attachments/assets/45cfdcd6-bc55-4912-a4eb-d61ec07ae890" />
+
+<img height="600" alt="sim_startup" src="https://github.com/user-attachments/assets/45cfdcd6-bc55-4912-a4eb-d61ec07ae890" />
 
 
 ### **3\. Understanding the TF Tree**
