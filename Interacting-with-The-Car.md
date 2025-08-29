@@ -78,6 +78,7 @@ Bring up means starting the nodes to support the basic functionality of the F1te
 Before we do this, make sure the car's wheels are not touching the ground/desk.
 Put the car on a stand. 
 We don't want the car to suddenly move when it's got all the accessories connected to it. 
+In your ssh session, run
 
 ```bash
 ros2 launch f1tenth_stack remote_bringup_launch.py
@@ -95,6 +96,8 @@ Among many topics, you should see `/scan`, which is the topic for the lidar. You
 ros2 topic echo /scan
 ```
 
+This should work both on the car (through a new SSH session), and on your laptop directly (without sshing into the car), if not, you've misconfigured something, read ROS tutorials. 
+
 You should see a continuous stream of float numbers,these are the range measurements from your lidar, press Ctrl-C to stop.
 
 Next, we will control the car with a joystick, as we did in simulation. 
@@ -102,11 +105,14 @@ Make sure the car is securely on a stand and won't actually move unexpectedly.
 
 If you're SSHing, connect a joystick to your laptop.
 (If you're working on the car directly, note that xbox joysticks won't work on the car, you have to use the wired logitech controller)
-Run the node for teleop, this will launch three nodes. One to read from the joystick and publish a `/joy` topic, the other to listen to `/joy` and publish to `/drive`.
 
-`ros2 launch dcsl_f1tenth logitech_teleop_launch.py`
+Run the node for teleop on the computer that has the joystick connected to it, this will launch two nodes. One to read from the joystick and publish a `/joy` topic, the other to listen to `/joy` and publish to `/drive`.
 
-You should now be able to drive the vehicle around, on the stand. You need to a button (deadman switch), while that button is pressed, you can drive the car around. TODO: which button is it again? I forgot.
+```bash
+ros2 launch dcsl_f1tenth logitech_teleop_launch.py
+```
+
+You should now be able to drive the vehicle around, on the stand. You need to a button (deadman switch) on the LB for the xbox controller, while that button is pressed, you can drive the car around. The cars can move pretty fast so be gentle. Note that you need to be within WiFi's range for the communication to be reliable, so don't go too far. Also be mindful of people walking in the hallway. 
 
 ### Using the Sensors
 Your F1tenth car is equipped with a LIDAR scanner and a camera. You can access data from these sensors through ROS  topics.
