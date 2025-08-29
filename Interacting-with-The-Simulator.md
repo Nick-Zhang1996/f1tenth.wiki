@@ -120,5 +120,14 @@ ros2 launch dcsl_f1tenth [xbox_teleop_launch.py/logitech_teleop_launch.py]
 ```
 
 depending on which joystick you use. We have both in the lab. 
+This will create a node which publishes to `/joy` topic, if you're having issues echo that to ensure your joystick is working.
+
+You can now drive the car. Press the "deadman switch` LB (top left button, adjacent to the left trigger, where your index finger is naturally placed at), then use the joystick to drive around. 
+
+**4\. Deliverable**
+
+Your individual simulator deliverable for this module is to switch to a different map of you liking under `src/dcsl_f1tenth/dcsl_f1tenth/VipPathOptimization/maps/f1tenth_maps/maps/`, then record a screen video of you driving the car around the track. Please hold your phone and shoot a shaking video with glare, we're educated people here, use a screen recorder.
+
+There are a few more questions for you to answer, see HW for details. 
 
 
