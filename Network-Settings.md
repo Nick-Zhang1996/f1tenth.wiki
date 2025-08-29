@@ -23,4 +23,32 @@ This network is used by other projects in MK425, so please do not adjust any set
 The subnet is `192.168.10.0` with a subnet mask of `255.255.255.0`, which means any IP address that's `192.168.10.x` will be in this subnet. 
  IP addresses used are
 * `192.168.10.1`: Gateway, the router
-* `192.168.10.2`:
+* `192.168.10.2`: Optitrack computer
+* `192.168.10.3`: Nick's lab desktop
+* `192.168.10.4`: Nick's lab laptop
+* `192.168.10.10-19`: BuzzRacer car platforms
+* `192.168.10.30-40`: F1tenth car platforms.
+
+### IFL Lab Network
+
+The IFL lab network is for when you're in IFL.
+We can treat it identically as MK425's network, we've configured the subnet to be the same.
+The subnet is also `192.168.10.x`.
+
+If Vicon is turned on, visual tracking updates will be broadcasted on this network. 
+The network is provided by the black/red router. There's another slim black router that's sometimes used. As IFL is shared by many labs, 
+we cannot ensure the network setting is the same every time, please make sure to check before you use it. 
+Generally it should be acting as a router (no an AP), and has address `192.168.10.x`. 
+You may run into issues with multicast, which ROS uses for packet delivery. In that case, you need to manually set the routing table. 
+We will update the wiki as we get close to that. 
+
+
+### Car's Network setting
+
+Onboard the car there are two network interfaces. 
+The one with address `192.168.0.x` is for the Lidar only. The Lidar acts as an access point and the car treats it as a gateway. 
+The lidar itself is on `192.168.0.1` or `192.168.0.2`, and it assigns a random address in the subnet for the onboard Jetson. 
+
+The other wireless interface with address `192.168.10.x` is for interacting with lab wifi. Should you need to connect to eduroam / GTother, please make sure you set the network settings (IP address, subnet mask, gateway etc.) back to its original settings. 
+We are buying some wifi dongles so we can have a separate, dedicated interface for WAN (internet) only, but that hasn't gone through yet.
+
