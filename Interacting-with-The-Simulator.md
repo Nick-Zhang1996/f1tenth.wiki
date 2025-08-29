@@ -57,6 +57,13 @@ This structure might seem counterintuitive because the ground-truth sim\_map is 
 * **noisy\_odom \-\> base\_link**: This transform simulates **noisy odometry**. At each step, a small amount of noise is introduced, and this error accumulates over time, just as it would on a real robot.  
 * **slam\_map \-\> noisy\_odom**: This transform is published by the SLAM algorithm (slam\_toolbox) to correct for the drift accumulated in the noisy\_odom \-\> base\_link transform.
 
+You can view the tf frames currently published with
+
+```bash
+ros2 run tf2_tools view_frames
+```
+which will save the tf tree as a `.pdf` document. 
+
 ### **4\. Running the Simulator**
 
 Follow these steps to build, launch, and control the simulated vehicle.
