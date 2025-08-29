@@ -73,6 +73,11 @@ The simulator has two parts. An OpenAi Gym environment and a bridge node to serv
 
 If you run into any problems with dependency conflict, i.e. f1tenth_gym demands an older version of some specific package, you can safely edit the `requirements.txt` to a newer version, use ">=" instead of "==" on the offending packages. This is quite common on small projects. 
 
+Before you build, update the parameter for the path to map file. 
+Go to `src/f1tenth_gym_ros/config/sim.yaml`, change the `map_path` parameter to point to the correct location. It should be `'[full workspace path]/src/f1tenth_gym_ros/maps/levine'`, or any other maps under `src/dcsl_f1tenth/dcsl_f1tenth/VipPathOptimization/maps/f1tenth_maps/maps/`
+
+You need to rebuild after every change. If you don't want to rebuild, you can also edit the installed yaml under `f1tenth/install/f1tenth_gym_ros` directly, although the change will be overridden the next time you build.
+
 Then build the Simulator Bridge
 
 ```bash
@@ -83,8 +88,6 @@ You'll need to source `install/setup.bash`, and also ros's setup scripts, we ass
 
 **2\. Launch the Simulator Bridge**
 
-Before you launch update correct parameter for path to map file. 
-Go to `src/f1tenth_gym_ros/config/sim.yaml`, change the `map_path` parameter to point to the correct location. It should be `'[full workspace path]/src/f1tenth_gym_ros/maps/levine'`, or any other maps under `src/dcsl_f1tenth/dcsl_f1tenth/VipPathOptimization/maps/f1tenth_maps/maps/`
 
 ```bash
 ros2 launch f1tenth\_gym\_ros gym\_bridge\_launch.py
