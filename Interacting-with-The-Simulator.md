@@ -71,9 +71,13 @@ The simulator has two parts. An OpenAi Gym environment and a bridge node to serv
   cd f1tenth_gym && pip3 install -e .
   ```
 
+If you run into any problems with dependency conflict, i.e. f1tenth_gym demands an older version of some specific package, you can safely edit the `requirements.txt` to a newer version, use ">=" instead of "==" on the offending packages. This is quite common on small projects. 
+
 Then build the Simulator Bridge
 
+```bash
 colcon build --packages-up-to f1tenth_gym_ros
+```
 
 **2\. Launch the Simulator Bridge**
 
