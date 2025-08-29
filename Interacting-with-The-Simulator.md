@@ -64,7 +64,7 @@ ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing. 
 
 You should see something like the following:
-<img width="1407" height="807" alt="sim_startup" src="https://github.com/user-attachments/assets/45cfdcd6-bc55-4912-a4eb-d61ec07ae890" />
+<img height="300" alt="sim_startup" src="https://github.com/user-attachments/assets/45cfdcd6-bc55-4912-a4eb-d61ec07ae890" />
 
 
 ### **3\. Understanding the TF Tree**
@@ -106,7 +106,7 @@ ros2 run tf2_tools view_frames
 ```
 which will save the tf tree as a `.pdf` document. It should looks like the following.
 
-<img width="1653" height="461" alt="sim_frames" src="https://github.com/user-attachments/assets/b1e9dc8f-7e7b-45f6-a56b-90e64b6b4caa" />
+<img height="300" alt="sim_frames" src="https://github.com/user-attachments/assets/b1e9dc8f-7e7b-45f6-a56b-90e64b6b4caa" />
 
 Feel free to change the Global Options -> Fixed Frame in Rviz. It determines what's considered "fixed". If global frame is sim_map, then sim_map will stay in place as your car moves around, if `racecar/base_link` is the fixed frame, then the camera will follow the car, much like a third-person driving game. 
 If the fixed frame is the right wheel, well we encourage you to try it out in the teleop experiments. 
