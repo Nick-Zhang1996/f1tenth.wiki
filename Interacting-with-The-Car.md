@@ -36,7 +36,7 @@ If you used a tool, unplugged a cable, put it back where it is. Leave the lab cl
 
 ## Logging into the car
 
-You can access the vehicle's onboard computer in two ways: by logging in directly or by using SSH over the lab's Wi-Fi network. You need to be familiar with both
+You can access the vehicle's onboard computer in two ways: by logging in directly or by using SSH over the lab's Wi-Fi network. You need to be familiar with both. 
 
 ### Direct Login
 
@@ -57,32 +57,51 @@ SSH is the most common way to access the car. It allows you to open a remote ter
 * You will be prompted for password, again, find this on the car status dashboard. You can generate a pair of SHA key and avoid putting in passwords every time.
 
 Prefer to use SSH whenever possible. The onboard Jetson computer costs $250, it has a lot to do already, save it the trouble of supporting a GUI.
+Plus, it's difficult to keep the monitors and keyboards connected when the car is moving, which is the whole purpose of a car.
+
 We mostly hook monitors and keyboards directly to the car because there's a network problem and we can't remotely log into it. 
 
+### **Building**
+
+Similar to what you did before on your laptop, you need to build `f1tenth_stack` on the car.
+SSH into your car, get the `f1tenth` repo/workspace onto your car with `scp` (see FAQ if you don't know what scp is), note that you only need `src` folder, there's no need to copy over `build/, devel/`, they won't be compatible and will likely cause problems. 
+
+Build the `f1tenth_stack`, you should already know how to do that. Don't forget to source setup.bash. 
+
+Also, now is a good time to ensure your `ROS_DOMAIN_ID` environment variable on your laptop is the same as the car, we recommend using the car number. We've already done this for you on the car in `.bashrc` for you, but just make sure yourself. 
 
 ### **Bring up**
 
 Once the packages are built, we can proceed to bring up the car. 
+
 Bring up means starting the nodes to support the basic functionality of the F1tenth car. 
 Before we do this, make sure the car's wheels are not touching the ground/desk.
 Put the car on a stand. 
 We don't want the car to suddenly move when it's got all the accessories connected to it. 
 
-
-`ros2 launch f1tenth_stack bringup_launch.py` TODO: does brinup_launch include the joy teleop node? may need to reconfigure
+```bash
+ros2 launch f1tenth_stack remote_bringup_launch.py
+```
 
 This will bring the motor driver, servo controller, LIDAR, and camera online. You can verify with 
 
-`ros2 topic list`
+```bash
+ros2 topic list
+```
 
 Among many topics, you should see `/scan`, which is the topic for the lidar. You can view the live data from the lidar with
 
-`ros2 topic echo /scan`
+```bash
+ros2 topic echo /scan
+```
 
-You should see a continuous stream of float numbers, press Ctrl-C to stop.
+You should see a continuous stream of float numbers,these are the range measurements from your lidar, press Ctrl-C to stop.
 
-Next, we will control the car with a joystick. 
-Connect an Logitech joystick to the car's USB port. Note that the xbox joysticks won't work on the car.
+Next, we will control the car with a joystick, as we did in simulation. 
+Make sure the car is securely on a stand and won't actually move unexpectedly. 
+
+If you're SSHing, connect a joystick to your laptop.
+(If you're working on the car directly, note that xbox joysticks won't work on the car, you have to use the wired logitech controller)
 Run the node for teleop, this will launch three nodes. One to read from the joystick and publish a `/joy` topic, the other to listen to `/joy` and publish to `/drive`.
 
 `ros2 launch dcsl_f1tenth logitech_teleop_launch.py`
