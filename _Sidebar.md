@@ -5,7 +5,7 @@
   - [Interacting with Simulator](Interacting-with-The-Simulator)
   - [Interacting with Car](Interacting-with-The-Car)
 - [Mapping](Page-Not-Found)
-- [Localization](Page-Not-Found)
+- [Localization](Localization)
 - [Path Optimization](Page-Not-Found)
 - [Control](Page-Not-Found)
 - [Competition](Page-Not-Found)
