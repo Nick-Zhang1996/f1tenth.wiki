@@ -27,7 +27,7 @@ The subnet is `192.168.10.0` with a subnet mask of `255.255.255.0`, which means 
 * `192.168.10.3`: Nick's lab desktop
 * `192.168.10.4`: Nick's lab laptop
 * `192.168.10.10-19`: BuzzRacer car platforms
-* `192.168.10.30-40`: F1tenth car platforms.
+* `192.168.10.20-29`: F1tenth car platforms.
 
 ### IFL Lab Network
 
