@@ -25,46 +25,7 @@ The primary configuration file for the simulator is located at config/sim.yaml. 
 
 
 
-### **3\. Understanding the TF Tree**
-
-A critical aspect of this simulation setup is the tf tree, which defines the relationships between different coordinate frames.
-Read [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Introduction-To-Tf2.html) for more information on tf in ROS.
-
-#### **The Original Problem**
-
-The original simulator used a simple tf tree:  
-map \-\> base\_link  
-In this setup, the map frame (which we've renamed to sim\_map) also served as the odom frame, and the odometry was perfect (no noise). This configuration makes it impossible to test SLAM algorithms like slam\_toolbox because:
-
-1. slam\_toolbox requires that the odom and map frames are different.  
-2. slam\_toolbox needs to publish its own map frame, which would conflict with the simulator's existing map.
-
-#### **The New Solution**
-
-To resolve this, we need two "maps" (one ground truth from the sim, one built by SLAM) and a separate odometry frame. Our solution is the following tf tree structure:
-
-slam\_map \-\> noisy\_odom \-\> base\_link \-\> sim\_map
-
-**Key Names and Frames:**
-
-* noisy\_odom: This is both the topic name for the noisy odometry messages and the name of the tf frame for that odometry.  
-* sim\_map: This frame represents the ground truth map, essentially the static "world" of the simulation.  
-* ego\_racecar/: This is the namespace for our vehicle. You will see it prepended to related topics and tf frames.
-
-This structure might seem counterintuitive because the ground-truth sim\_map is a child of the robot's base\_link. However, remember that a tf tree is just a data structure. Here’s how it works in practice:
-
-* **sim\_map \-\> base\_link**: This transform represents the **true pose** of the robot within the simulation's world. sim\_map is stationary.  
-* **noisy\_odom \-\> base\_link**: This transform simulates **noisy odometry**. At each step, a small amount of noise is introduced, and this error accumulates over time, just as it would on a real robot.  
-* **slam\_map \-\> noisy\_odom**: This transform is published by the SLAM algorithm (slam\_toolbox) to correct for the drift accumulated in the noisy\_odom \-\> base\_link transform.
-
-You can view the tf frames currently published with
-
-```bash
-ros2 run tf2_tools view_frames
-```
-which will save the tf tree as a `.pdf` document. 
-
-### **4\. Running the Simulator**
+### **3\. Running the Simulator**
 
 Follow these steps to build, launch, and control the simulated vehicle.
 
@@ -102,6 +63,53 @@ ros2 launch f1tenth\_gym\_ros gym\_bridge\_launch.py
 
 Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing. 
 
+You should see something like the following:
+<img width="1407" height="807" alt="sim_startup" src="https://github.com/user-attachments/assets/45cfdcd6-bc55-4912-a4eb-d61ec07ae890" />
+
+
+### **3\. Understanding the TF Tree**
+
+A critical aspect of this simulation setup is the tf tree, which defines the relationships between different coordinate frames.
+Read [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Introduction-To-Tf2.html) for more information on tf in ROS.
+
+#### **The Original Problem**
+
+The original simulator used a simple tf tree:  
+map \-\> base\_link  
+In this setup, the map frame (which we've renamed to sim\_map) also served as the odom frame, and the odometry was perfect (no noise). This configuration makes it impossible to test SLAM algorithms like slam\_toolbox because:
+
+1. slam\_toolbox requires that the odom and map frames are different.  
+2. slam\_toolbox needs to publish its own map frame, which would conflict with the simulator's existing map.
+
+#### **The New Solution**
+
+To resolve this, we need two "maps" (one ground truth from the sim, one built by SLAM) and a separate odometry frame. Our solution is the following tf tree structure:
+
+slam\_map \-\> noisy\_odom \-\> base\_link \-\> sim\_map
+
+**Key Names and Frames:**
+
+* noisy\_odom: This is both the topic name for the noisy odometry messages and the name of the tf frame for that odometry.  
+* sim\_map: This frame represents the ground truth map, essentially the static "world" of the simulation.  
+* ego\_racecar/: This is the namespace for our vehicle. You will see it prepended to related topics and tf frames.
+
+This structure might seem counterintuitive because the ground-truth sim\_map is a child of the robot's base\_link. However, remember that a tf tree is just a data structure. Here’s how it works in practice:
+
+* **sim\_map \-\> base\_link**: This transform represents the **true pose** of the robot within the simulation's world. sim\_map is stationary.  
+* **noisy\_odom \-\> base\_link**: This transform simulates **noisy odometry**. At each step, a small amount of noise is introduced, and this error accumulates over time, just as it would on a real robot.  
+* **slam\_map \-\> noisy\_odom**: This transform is published by the SLAM algorithm (slam\_toolbox) to correct for the drift accumulated in the noisy\_odom \-\> base\_link transform.
+
+You can view the tf frames currently published with
+
+```bash
+ros2 run tf2_tools view_frames
+```
+which will save the tf tree as a `.pdf` document. It should looks like the following.
+
+<img width="1653" height="461" alt="sim_frames" src="https://github.com/user-attachments/assets/b1e9dc8f-7e7b-45f6-a56b-90e64b6b4caa" />
+
+Feel free to change the Global Options -> Fixed Frame in Rviz. It determines what's considered "fixed". If global frame is sim_map, then sim_map will stay in place as your car moves around, if `racecar/base_link` is the fixed frame, then the camera will follow the car, much like a third-person driving game. 
+If the fixed frame is the right wheel, well we encourage you to try it out in the teleop experiments. 
 
 **3\. Launch the Teleop Controller**
 
