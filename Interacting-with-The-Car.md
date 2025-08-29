@@ -7,7 +7,7 @@ Information about car - team assignment, car status, IP address, password etc ar
 
 Our race cars are powered by **lithium polymer (LiPo)** batteries. These are high-energy-density power sources that require extreme care. **Failure to follow safety guidelines can result in fire, explosion, or serious injury.** 
 
-<img src="https://www.dailynautica.com/wp-content/uploads/2023/04/MY-Kanga_incendio-litio-9-1.jpeg" alt="Scary picture of lithium battery fire" width="400"/>
+<img src="https://www.dailynautica.com/wp-content/uploads/2023/04/MY-Kanga_incendio-litio-9-1.jpeg" alt="Scary picture of lithium battery fire" width="800"/>
 
 
 ### **LiPo Batteries: Know the Risks**
@@ -55,6 +55,9 @@ SSH is the most common way to access the car. It allows you to open a remote ter
 * Find the IP address printed on the label attached to your assigned vehicle. It will be in the format 192.168.10.XXX.
 * Open a terminal on your laptop (e.g., Terminal on macOS/Linux, or PowerShell/WSL on Windows). Use the following command to connect, replacing [IP_ADDRESS] with your car's specific IP. `ssh [USERNAME]@[IP_ADDRESS]`
 * You will be prompted for password, again, find this on the car status dashboard. You can generate a pair of SHA key and avoid putting in passwords every time.
+
+Prefer to use SSH whenever possible. The onboard Jetson computer costs $250, it has a lot to do already, save it the trouble of supporting a GUI.
+We mostly hook monitors and keyboards directly to the car because there's a network problem and we can't remotely log into it. 
 
 
 ### **Bring up**
