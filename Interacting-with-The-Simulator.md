@@ -23,15 +23,12 @@ The primary configuration file for the simulator is located at config/sim.yaml. 
 * **Multi-Vehicle Support**: The simulator can support two vehicles, though this feature has not been tested.  
 * **Noise Levels**: You can set the noise level for the simulated noisy odometry.
 
-**Key Names and Frames:**
 
-* noisy\_odom: This is both the topic name for the noisy odometry messages and the name of the tf frame for that odometry.  
-* sim\_map: This frame represents the ground truth map, essentially the static "world" of the simulation.  
-* ego\_racecar/: This is the namespace for our vehicle. You will see it prepended to related topics and tf frames.
 
 ### **3\. Understanding the TF Tree**
 
 A critical aspect of this simulation setup is the tf tree, which defines the relationships between different coordinate frames.
+Read [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Introduction-To-Tf2.html) for more information on tf in ROS.
 
 #### **The Original Problem**
 
@@ -47,6 +44,12 @@ In this setup, the map frame (which we've renamed to sim\_map) also served as th
 To resolve this, we need two "maps" (one ground truth from the sim, one built by SLAM) and a separate odometry frame. Our solution is the following tf tree structure:
 
 slam\_map \-\> noisy\_odom \-\> base\_link \-\> sim\_map
+
+**Key Names and Frames:**
+
+* noisy\_odom: This is both the topic name for the noisy odometry messages and the name of the tf frame for that odometry.  
+* sim\_map: This frame represents the ground truth map, essentially the static "world" of the simulation.  
+* ego\_racecar/: This is the namespace for our vehicle. You will see it prepended to related topics and tf frames.
 
 This structure might seem counterintuitive because the ground-truth sim\_map is a child of the robot's base\_link. However, remember that a tf tree is just a data structure. Here’s how it works in practice:
 
