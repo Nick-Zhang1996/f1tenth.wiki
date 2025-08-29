@@ -114,8 +114,18 @@ ros2 launch dcsl_f1tenth logitech_teleop_launch.py
 
 You should now be able to drive the vehicle around, on the stand. You need to a button (deadman switch) on the LB for the xbox controller, while that button is pressed, you can drive the car around. The cars can move pretty fast so be gentle. Note that you need to be within WiFi's range for the communication to be reliable, so don't go too far. Also be mindful of people walking in the hallway. 
 
+## Deliverable
+
+Your deliverable for this part is to write a ROS node that reads in from some sensor (Lidar, camera), and actuates the motor / steering servo. Any project will do. This can be keep driving till the Lidar detects something in the front, or following a red circle on the camera. 
+
+For lidar, you can test things in the simulator first, for the camera it's a little more difficult, but you can still set up your webcam. 
+Take a video of what you did, answer some questions listed on HW, which I'll publish at some point. 
+
+That's all the hand-holding I have patience for, so here's some untested code on how to use the sensors. It may or may not come from Chat GPT. FAQ at the end. 
+
+
 ### Using the Sensors
-Your F1tenth car is equipped with a LIDAR scanner and a camera. You can access data from these sensors through ROS  topics.
+Your F1tenth car is equipped with a LIDAR scanner and a camera. You can access data from these sensors through ROS topics. 
 
 #### Reading from the LIDAR
 The LIDAR provides a 2D scan of the environment. The data is published to a ROS topic as a `sensor_msgs/PointCloud2` message.
