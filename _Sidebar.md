@@ -4,6 +4,7 @@
   - [Setting up the Environment](Setting-Up-The-Environment)
   - [Interacting with Simulator](Interacting-with-The-Simulator)
   - [Interacting with Car](Interacting-with-The-Car)
+  - [Network Settings](Network-Settings)
 - [Mapping](Page-Not-Found)
 - [Localization](Localization)
 - [Path Optimization](Page-Not-Found)
