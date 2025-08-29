@@ -79,6 +79,8 @@ Then build the Simulator Bridge
 colcon build --packages-up-to f1tenth_gym_ros
 ```
 
+You'll need to source `install/setup.bash`, and also ros's setup scripts, we assume you're familiar with these basic steps and will omit that in these wiki.
+
 **2\. Launch the Simulator Bridge**
 
 Before you launch update correct parameter for path to map file. 
