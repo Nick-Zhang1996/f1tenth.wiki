@@ -283,4 +283,23 @@ def main(args=None):
 if __name__ == '__main__':
     main()
 ```
+## FAQ
 
+What are things that could go wrong and how to fix them? We will add to this section as we encounter more questions from students. 
+
+#### Did you source everything?
+You need to source the ros setup scripts and and your local workspace setup
+
+#### Did you build?
+After you edit a config file, that will not take effect until you build it. ROS reads from the `install/` path instead of your source code path. 
+
+#### Are you actually running what you think you're running? 
+Sometimes people put `source install/setup.bash` for a particular workspace under `.bashrc`, which is run when you start the terminal, if that's not your workspace, that could be an issue for you. Use `ros2 pkg prefix pkg_name` to check where ros is finding that package. 
+
+#### Useful tools
+`scp` allows you to copy a file between your laptop and the car with ssh, it works like this
+
+```bash
+scp [-r] username@192.168.10.x:~/path/to/your/file/on/car /address/on/your/laptop
+```
+Often your car doesn't have access to the internet because its only wifi interface is connected to the lab wifi, but your computer may have multiple network interfaces that can connect both to the car (use an ethernet cable to connect your laptop to the router), and internet (use your laptop's wireless interface for eduroam). Using `scp` avoids the hassle of having to switch network on the car just to download some files. 
