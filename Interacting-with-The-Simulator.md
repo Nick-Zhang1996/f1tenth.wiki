@@ -86,8 +86,12 @@ You'll need to source `install/setup.bash`, and also ros's setup scripts, we ass
 Before you launch update correct parameter for path to map file. 
 Go to `src/f1tenth_gym_ros/config/sim.yaml`, change the `map_path` parameter to point to the correct location. It should be `'[full workspace path]/src/f1tenth_gym_ros/maps/levine'`, or any other maps under `src/dcsl_f1tenth/dcsl_f1tenth/VipPathOptimization/maps/f1tenth_maps/maps/`
 
-
+```bash
 ros2 launch f1tenth\_gym\_ros gym\_bridge\_launch.py
+```
+
+Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing. 
+
 
 **3\. Launch the Teleop Controller**
 
