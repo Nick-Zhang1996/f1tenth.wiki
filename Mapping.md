@@ -47,6 +47,8 @@ Launch the slam pipeline again, do you notice any difference? Why is there a dif
 
 For the physical car, the relevant launch file is `exp_slam_online_sync_launch.py`
 
+You may find that mapping is a lot more difficult than in simulation. This is largely due to bias in the dynamics model, or in ros terms, the odometry. Follow [this tutorial](https://f1tenth.readthedocs.io/en/stable/getting_started/driving/drive_calib_odom.html)
+
 ### FAQ
 
 Regarding “No Map Received” in RVIZ
