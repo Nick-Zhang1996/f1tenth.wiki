@@ -69,6 +69,7 @@ Git is the version control system we use to manage our codebase. You must be com
 ## 📚 Resources
 
 * **UPenn F1Tenth Course:** The original F1Tenth course provides excellent lecture slides and resources, we loosely follow their topics with some twists. [Link](https://roboracer.ai/learn).
+* f1tenth build tutorial [Link](https://f1tenth.readthedocs.io/en/stable/index.html)
 * **Probabilistic Robotics:** A foundational text for modern robotics by the famous Sebastian Thrun. [link](https://docs.ufpr.br/~danielsantos/ProbabilisticRobotics.pdf).
 
 ### **Where to Find Help**
