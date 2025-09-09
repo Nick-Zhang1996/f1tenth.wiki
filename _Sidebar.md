@@ -5,7 +5,7 @@
   - [Interacting with Simulator](Interacting-with-The-Simulator)
   - [Interacting with Car](Interacting-with-The-Car)
   - [Network Settings](Network-Settings)
-- [Mapping](Page-Not-Found)
+- [Mapping](Mapping)
 - [Localization](Localization)
 - [Path Optimization](Page-Not-Found)
 - [Control](Page-Not-Found)
