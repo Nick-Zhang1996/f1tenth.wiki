@@ -51,7 +51,7 @@ Most if not all of the packages needed are likely already installed on the vehic
 
 To install these with aptitude, 
 
-`sudo apt install ros-humble-navigation2 ros-humble-nav2-bringup ros-humble-ackermann-msgs ros-humble-xacro`
+`sudo apt install ros-humble-navigation2 ros-humble-nav2-bringup ros-humble-ackermann-msgs ros-humble-xacro ros-humble-tf-transformations`
 
 Alternatively, you can use `rosdep` to install ros dependencies. 
 
