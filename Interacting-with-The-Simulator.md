@@ -61,9 +61,7 @@ You'll need to source `install/setup.bash`, and also ros's setup scripts, we ass
 ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 ```
 
-Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing. 
-** Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing. **
-** Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing. **
+**Read the output from the terminal to make sure there's no errors. If there is any, address them before continuing.**
 
 You should see something like the following:
 
