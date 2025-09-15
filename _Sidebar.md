@@ -7,6 +7,7 @@
   - [Network Settings](Network-Settings)
 - [Mapping](Mapping)
 - [Localization](Localization)
+- [Reactive Methods](Reactive Methods)
 - [Path Optimization](Page-Not-Found)
 - [Control](Page-Not-Found)
 - [Competition](Page-Not-Found)
