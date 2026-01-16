@@ -25,7 +25,7 @@ You can use the sidebar to the right for a list of topics covered.  Start with t
     * Nick Zhang 
     * Amy Yao 
     * Evangelos Psomiadis 
-* **Slack Channel:** You will receive an invitation on canvas to join the team's Slack channel (ae-vip.slack.com) after you register for the course.
+* **Slack Channel:** You will receive an invitation on canvas to join the team's Slack channel (vip-self-driving.slack.com) after you register for the course.
 * **Gatech Github Repository** While we hold this base repository and wiki on public github (github.com), the majority of the code is hosted on Georgia Tech's internal github (github.gatech.edu). You will receive instructions on how to get access to them on Canvas.
 
 ---
