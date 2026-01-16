@@ -11,9 +11,9 @@ You can use the sidebar to the right for a list of topics covered.  Start with t
 ## Course Information
 
 * **Course Title:** Autonomous Racing and Self-Driving
-* **Semester:** Fall 2025
+* **Semester:** Spring 2026
 * **Credit Hours:** Variable (0-3)
-* **Meeting Time:** Fridays, 1:00 PM - 2:00 PM
+* **Meeting Time:** Fridays, 1:30 PM - 2:30 PM
 * **Location:**
     * **Weekly Meeting:** Montgomery Knight 325
     * **Lab:** Montgomery Knight 425
