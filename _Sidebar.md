@@ -8,6 +8,6 @@
 - [Mapping](Mapping)
 - [Localization](Localization)
 - [Reactive Methods](Reactive-Methods)
-- [Path Optimization](Page-Not-Found)
+- [Path Optimization](Path-Optimization)
 - [Control](Page-Not-Found)
 - [Competition](Page-Not-Found)
